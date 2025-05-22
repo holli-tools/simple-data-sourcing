@@ -68,7 +68,7 @@ public abstract class DataActions<T> implements DataActionsBase<T> {
 
         @Override
         public boolean truncate() {
-            return false;
+            return service.truncate(History.this.getTableName());
         }
 
         @Override
