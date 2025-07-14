@@ -23,6 +23,7 @@ public class PostgresDataService<T> extends SqlDataService<T> {
         return """
                     CREATE TABLE IF NOT EXISTS %s (
                         uniqueId TEXT,
+                        description TEXT,
                         deleted BOOLEAN,
                         timestamp TIMESTAMP,
                         data JSONB
@@ -32,13 +33,14 @@ public class PostgresDataService<T> extends SqlDataService<T> {
 
     @Override
     public boolean insertBy(DataEvent<T> dataEvent) {
-        var sql = "INSERT INTO %s (uniqueId, deleted, timestamp, data) VALUES (?, ?, ?, ?)".formatted(getTableNameBase());
+        var sql = "INSERT INTO %s (uniqueId, description, deleted, timestamp, data) VALUES (?, ?, ?, ?, ?)".formatted(getTableNameBase());
         return dataTemplate().update(connection -> {
             var ps = connection.prepareStatement(sql);
             ps.setObject(1, dataEvent.getUniqueId());//, Types.VARCHAR);
-            ps.setObject(2, dataEvent.getDeleted());//, Types.BOOLEAN);
-            ps.setObject(3, dataEvent.getTimestamp(), Types.TIMESTAMP);
-            ps.setObject(4, transformToJsonb(dataEvent.getData()), Types.OTHER);
+            ps.setObject(2, dataEvent.getDescription());//, Types.VARCHAR);
+            ps.setObject(3, dataEvent.getDeleted());//, Types.BOOLEAN);
+            ps.setObject(4, dataEvent.getTimestamp(), Types.TIMESTAMP);
+            ps.setObject(5, transformToJsonb(dataEvent.getData()), Types.OTHER);
             return ps;
         }) > 0;
     }
@@ -49,6 +51,7 @@ public class PostgresDataService<T> extends SqlDataService<T> {
                 .map(dataEvent -> {
                     Map<String, Object> params = new HashMap<>();
                     params.put("uniqueId", dataEvent.getUniqueId());
+                    params.put("description", dataEvent.getDescription());
                     params.put("deleted", dataEvent.getDeleted());
                     params.put("timestamp", dataEvent.getTimestamp());
                     try {

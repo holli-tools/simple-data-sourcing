@@ -8,6 +8,8 @@ public interface DataActionsBase<T> extends DataActionsCommon<T> {
 
     boolean add(String uniqueId, T data);
 
+    boolean add(String uniqueId, String description, T data);
+
     T getLast(String uniqueId);
 
     boolean delete(String uniqueId);

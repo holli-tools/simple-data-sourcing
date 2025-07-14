@@ -33,8 +33,13 @@ public class DataActions<T> implements DataActionsBase<T> {
 
     @Override
     public boolean add(String uniqueId, T data) {
-        log.debug("Insert data :: [{}] - {}", uniqueId, data);
-        return service.insertBy(DataEvent.<T>create().setDataset(uniqueId, Boolean.FALSE, data));
+        return add(uniqueId, "", data);
+    }
+
+    @Override
+    public boolean add(String uniqueId, String description, T data) {
+        log.debug("Insert data :: [{}] - '{}' - {}", uniqueId, description, data);
+        return service.insertBy(DataEvent.<T>create().setDataset(uniqueId, description, data));
     }
 
     @Override

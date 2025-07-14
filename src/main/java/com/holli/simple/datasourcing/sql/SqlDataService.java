@@ -111,6 +111,7 @@ public abstract class SqlDataService<T> extends DataService<T, JdbcTemplate, Str
         return (rs, _) ->
                 DataEvent.<T>builder()
                         .uniqueId(rs.getString("uniqueId"))
+                        .description(rs.getString("description"))
                         .deleted(rs.getBoolean("deleted"))
                         .timestamp(rs.getTimestamp("timestamp").toLocalDateTime())
                         .data(retrieveFromJson(rs.getString("data"), this.getClazz()))
